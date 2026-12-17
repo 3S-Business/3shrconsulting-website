@@ -10,7 +10,6 @@ import { emiratiTiers, getService, industries, services, whyUs } from "@/lib/con
 
 export default function Home() {
   const recruitment = getService("recruitment")!;
-  const box = getService("hr-in-a-box")!;
 
   return (
     <>
@@ -54,6 +53,66 @@ export default function Home() {
       </section>
 
       <Marquee />
+
+      {/* ABOUT */}
+      <section className="container-x py-24">
+        <div className="grid items-center gap-16 lg:grid-cols-2">
+          <Reveal variant="left" className="relative pb-8 sm:pr-10">
+            <div className="group relative aspect-[4/3] overflow-hidden shadow-2xl shadow-ink/15">
+              <Image
+                src="/images/about-team.jpg"
+                alt="3S HR consultants in a meeting"
+                fill
+                sizes="(min-width: 1024px) 50vw, 100vw"
+                className="object-cover transition-transform duration-[1200ms] group-hover:scale-105"
+              />
+              <div className="absolute inset-0 bg-gradient-to-tr from-violet/25 to-transparent mix-blend-multiply" />
+            </div>
+            <div className="bg-panel absolute right-0 bottom-0 max-w-[16rem] p-6 text-white shadow-xl">
+              <Icon name="pin" className="size-6 text-sun" />
+              <p className="mt-3 text-xs tracking-wider text-white/70 uppercase">Based in</p>
+              <p className="font-display text-lg leading-snug font-bold !text-white">World Trade Centre, Dubai</p>
+            </div>
+            <span className="bg-brand absolute top-0 -left-3 h-24 w-1.5 sm:-left-5" aria-hidden="true" />
+          </Reveal>
+
+          <Reveal variant="right">
+            <span className="eyebrow">About us</span>
+            <h2 className="mt-5 text-3xl leading-tight font-bold sm:text-4xl lg:text-5xl">
+              Your one-stop <span className="text-gradient">HR partner in the UAE.</span>
+            </h2>
+            <p className="mt-6 text-lg leading-relaxed">
+              Welcome to 3S HR Consulting, where we believe in the power of optimized HR strategies to transform businesses. Our team of
+              seasoned HR specialists is dedicated to guiding you through every step of your HR journey.
+            </p>
+            <p className="mt-4 leading-relaxed">
+              From startups to established enterprises, we’re here to simplify HR management, boost efficiency, and foster a culture of
+              success. Together, let’s navigate the path towards your business’s HR excellence and growth.
+            </p>
+            <ul className="mt-8 grid gap-x-8 gap-y-5 sm:grid-cols-2">
+              {[
+                { icon: "users" as const, title: "Recruitment experts", text: "From junior hires to senior leaders." },
+                { icon: "flag" as const, title: "Emiratisation support", text: "Meet your targets with confidence." },
+                { icon: "scale" as const, title: "Labour Law compliant", text: "Policies and processes, done right." },
+                { icon: "handshake" as const, title: "Tailored to you", text: "Solutions sized to your business." },
+              ].map((f) => (
+                <li key={f.title} className="flex gap-4">
+                  <span className="grid size-11 shrink-0 place-items-center bg-magenta/10 text-magenta">
+                    <Icon name={f.icon} className="size-5" />
+                  </span>
+                  <span>
+                    <span className="block font-display font-semibold text-ink">{f.title}</span>
+                    <span className="mt-0.5 block text-sm">{f.text}</span>
+                  </span>
+                </li>
+              ))}
+            </ul>
+            <Link href="/about" className="btn btn-primary mt-10">
+              More about us <Icon name="arrow" className="size-4" />
+            </Link>
+          </Reveal>
+        </div>
+      </section>
 
       {/* SERVICES */}
       <section className="container-x py-24">
@@ -154,53 +213,6 @@ export default function Home() {
                 </Link>
               </Reveal>
             ))}
-          </div>
-        </div>
-      </section>
-
-      {/* HR IN A BOX FEATURE */}
-      <section className="bg-mist py-24">
-        <div className="container-x grid items-center gap-14 lg:grid-cols-[1fr_1.1fr]">
-          <Reveal variant="left" className="relative isolate overflow-hidden rounded-none bg-ink p-10 text-white shadow-2xl shadow-violet/30">
-            <Image src={box.image} alt="" fill sizes="(min-width: 1024px) 45vw, 100vw" className="-z-20 object-cover" />
-            <div className="absolute inset-0 -z-10 bg-gradient-to-br from-ink/95 via-indigo/85 to-[#6a2bc9]/75" />
-            <div className="animate-blob bg-brand absolute -top-20 -right-20 -z-10 size-72 opacity-40 blur-3xl" />
-            <div className="relative">
-              <span className="rounded-none border border-white/20 bg-white/10 px-4 py-1.5 text-xs font-semibold tracking-wider uppercase backdrop-blur">
-                Complete HR toolkit
-              </span>
-              <p className="mt-6 font-display text-4xl font-bold">HR in a Box</p>
-              <p className="mt-2 text-sun">Complete HR setup for your business</p>
-              <div className="mt-8 rounded-none bg-white p-6 text-center text-ink">
-                <span className="rounded-none bg-gradient-to-r from-violet to-orange px-4 py-1 text-xs font-semibold text-white uppercase">
-                  One-time investment
-                </span>
-                <p className="mt-4 text-sm text-body">
-                  Total value <span className="line-through">10,000 AED</span>
-                </p>
-                <p className="font-display text-6xl font-extrabold text-magenta">
-                  5,000 <span className="text-2xl text-orange">AED</span>
-                </p>
-                <p className="mt-3 inline-block rounded-none bg-magenta px-4 py-1.5 text-xs font-bold tracking-wider text-white uppercase">Limited offer</p>
-                <p className="mt-2 text-xs font-semibold text-body uppercase">No hidden costs</p>
-              </div>
-            </div>
-          </Reveal>
-          <div>
-            <SectionHeading align="left" eyebrow="Best value" title="All the HR essentials." highlight="One complete solution." lead={box.intro} />
-            <div className="mt-10 grid gap-4 sm:grid-cols-2">
-              {box.features.map((f, i) => (
-                <Reveal key={f.title} delay={i * 70} className="flex gap-4 rounded-none bg-white p-4 shadow-sm transition hover:shadow-md">
-                  <span className="grid size-10 shrink-0 place-items-center rounded-none bg-magenta/10 text-magenta">
-                    <Icon name={f.icon ?? "check"} className="size-5" />
-                  </span>
-                  <p className="self-center font-semibold text-ink">{f.title}</p>
-                </Reveal>
-              ))}
-            </div>
-            <Link href="/services/hr-in-a-box" className="btn btn-primary mt-10">
-              Get your HR in a Box <Icon name="arrow" className="size-4" />
-            </Link>
           </div>
         </div>
       </section>
