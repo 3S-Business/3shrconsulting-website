@@ -45,12 +45,11 @@ export default function ServicesPage() {
       <section className="container-x py-20">
         <SectionHeading eyebrow="At a glance" title="Find the right" highlight="solution." />
         <Reveal className="mt-12 overflow-x-auto rounded-none border border-ink/8 shadow-sm">
-          <table className="w-full min-w-[640px] text-left text-sm">
+          <table className="w-full min-w-[560px] text-left text-sm">
             <thead className="bg-ink text-white">
               <tr>
                 <th className="px-6 py-4 font-display font-semibold">Service</th>
                 <th className="px-6 py-4 font-display font-semibold">Best for</th>
-                <th className="px-6 py-4 font-display font-semibold">Pricing</th>
               </tr>
             </thead>
             <tbody>
@@ -65,9 +64,6 @@ export default function ServicesPage() {
                     </Link>
                   </td>
                   <td className="px-6 py-4">{s.short}</td>
-                  <td className="px-6 py-4 font-semibold whitespace-nowrap text-ink">
-                    {s.price ? `${s.price.label === "Starting from" ? "From " : ""}${s.price.value}` : "On request"}
-                  </td>
                 </tr>
               ))}
             </tbody>

@@ -181,7 +181,7 @@ const serviceList: Omit<Service, "image" | "introImage">[] = [
   {
     slug: "hr-in-a-box",
     title: "HR in a Box",
-    short: "All the HR essentials in one complete, UAE Labour Law compliant package. Only 5,000 AED.",
+    short: "All the HR essentials in one complete, UAE Labour Law compliant package.",
     icon: "box",
     group: "HR Solutions",
     accent: "magenta",
@@ -211,7 +211,7 @@ const serviceList: Omit<Service, "image" | "introImage">[] = [
   {
     slug: "hr-manual-handbook",
     title: "HR Manual Handbook",
-    short: "A comprehensive employee handbook aligned with UAE Labour Law. Special offer: 5,000 AED.",
+    short: "A comprehensive employee handbook aligned with UAE Labour Law.",
     icon: "book",
     group: "HR Solutions",
     accent: "orange",

@@ -6,7 +6,7 @@ import { notFound } from "next/navigation";
 import { Icon } from "@/components/Icon";
 import { Reveal } from "@/components/Reveal";
 import { CheckList, PageHero, ProcessSteps, SectionHeading, ServiceCard, accentClasses } from "@/components/ui";
-import { getService, services } from "@/lib/content";
+import { getService, services, site } from "@/lib/content";
 
 export function generateStaticParams() {
   return services.map((s) => ({ slug: s.slug }));
@@ -75,13 +75,13 @@ async function ServiceContent({ params }: { params: PageProps<"/services/[slug]"
           <Link href="/contact" className="btn btn-light">
             Get started <Icon name="arrow" className="size-4" />
           </Link>
-          <Link href="/pricing" className="btn border-2 border-white/30 text-white hover:bg-white/10">
-            View pricing
-          </Link>
+          <a href={site.whatsapp} target="_blank" rel="noopener noreferrer" className="btn border-2 border-white/30 text-white hover:bg-white/10">
+            Chat on WhatsApp
+          </a>
         </div>
       </PageHero>
 
-      {/* Intro + price card */}
+      {/* Intro + enquiry card */}
       <section className="container-x py-20">
         <div className="grid items-start gap-12 lg:grid-cols-[1.4fr_1fr]">
           <Reveal variant="left">
@@ -93,28 +93,13 @@ async function ServiceContent({ params }: { params: PageProps<"/services/[slug]"
             <h2 className="mt-8 text-3xl font-bold sm:text-4xl">{s.title}</h2>
             <p className="mt-5 text-lg leading-relaxed">{s.intro}</p>
           </Reveal>
-          {s.price ? (
-            <Reveal variant="right" className="bg-panel relative overflow-hidden rounded-none p-8 text-center text-white shadow-2xl shadow-violet/25 lg:sticky lg:top-28">
-              <div className="animate-blob bg-brand absolute -top-16 -right-16 size-56 opacity-50 blur-3xl" />
-              <div className="relative">
-                <span className="rounded-none bg-white/15 px-4 py-1 text-xs font-semibold tracking-wider uppercase">{s.price.label}</span>
-                {s.price.was && <p className="mt-5 text-white/60 line-through">{s.price.was}</p>}
-                <p className={`font-display text-5xl font-extrabold text-sun ${s.price.was ? "mt-1" : "mt-5"}`}>{s.price.value}</p>
-                {s.price.note && <p className="mt-3 text-sm text-white/75">{s.price.note}</p>}
-                <Link href="/contact" className="btn btn-light mt-8 w-full">
-                  Enquire now <Icon name="arrow" className="size-4" />
-                </Link>
-              </div>
-            </Reveal>
-          ) : (
-            <Reveal variant="right" className="card">
-              <p className="font-display text-xl font-semibold text-ink">Tailored to your organisation</p>
-              <p className="mt-3 text-sm leading-relaxed">Every engagement is scoped to your size, industry and goals. Talk to us for a proposal.</p>
-              <Link href="/contact" className="btn btn-primary mt-6 w-full">
-                Request a proposal <Icon name="arrow" className="size-4" />
-              </Link>
-            </Reveal>
-          )}
+          <Reveal variant="right" className="card">
+            <p className="font-display text-xl font-semibold text-ink">Tailored to your organisation</p>
+            <p className="mt-3 text-sm leading-relaxed">Every engagement is scoped to your size, industry and goals. Talk to us for a proposal.</p>
+            <Link href="/contact" className="btn btn-primary mt-6 w-full">
+              Request a proposal <Icon name="arrow" className="size-4" />
+            </Link>
+          </Reveal>
         </div>
       </section>
 
@@ -150,31 +135,6 @@ async function ServiceContent({ params }: { params: PageProps<"/services/[slug]"
           <SectionHeading eyebrow="Our process" title="How it" highlight="works." />
           <div className="mt-14">
             <ProcessSteps steps={s.process} />
-          </div>
-        </section>
-      )}
-
-      {/* Pricing table */}
-      {s.pricingTable && (
-        <section className={s.process ? "bg-mist py-20" : "py-20"}>
-          <div className="container-x">
-            <SectionHeading eyebrow="Pricing" title={s.pricingTable.title} />
-            <div className="mx-auto mt-12 max-w-3xl space-y-3">
-              {s.pricingTable.rows.map((r, i) => (
-                <Reveal
-                  key={r.label}
-                  delay={i * 80}
-                  className="group flex items-center justify-between gap-6 rounded-none border border-ink/8 bg-white px-6 py-5 shadow-sm transition hover:-translate-y-0.5 hover:border-magenta/30 hover:shadow-lg"
-                >
-                  <div>
-                    <p className="font-semibold text-ink">{r.label}</p>
-                    {r.sub && <p className="mt-1 text-sm">{r.sub}</p>}
-                  </div>
-                  <p className="shrink-0 text-right font-display text-xl font-bold text-gradient sm:text-2xl">{r.value}</p>
-                </Reveal>
-              ))}
-              {s.pricingTable.note && <p className="pt-3 text-center text-sm">* {s.pricingTable.note}</p>}
-            </div>
           </div>
         </section>
       )}

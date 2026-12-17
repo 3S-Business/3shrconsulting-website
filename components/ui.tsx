@@ -134,12 +134,6 @@ export function ServiceCard({ s, index = 0, tall = false }: { s: Service; index?
             </Link>
           </h3>
           <p className="mt-3 text-[15px] leading-relaxed text-body">{s.short}</p>
-          {s.price && (
-            <p className="mt-4 text-xs font-semibold tracking-wide text-orange uppercase">
-              {s.price.label === "Starting from" ? "From " : ""}
-              {s.price.value}
-            </p>
-          )}
           <div className="mt-auto flex justify-center pt-8">
             <Link href="/contact" className="btn btn-primary px-8">
               Book a Consultation
