@@ -7,8 +7,8 @@ import { usePathname } from "next/navigation";
 import { Icon, SocialIcon } from "./Icon";
 import { services, serviceGroups, site } from "@/lib/content";
 
-/** Services shown in the menus (HR in a Box is left out). */
-const menuServices = services.filter((s) => s.slug !== "hr-in-a-box");
+/** Services shown in the menus. */
+const menuServices = services;
 
 const nav = [
   { href: "/services/emiratisation", label: "Emiratisation" },

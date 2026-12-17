@@ -13,20 +13,22 @@ export default function Home() {
 
   return (
     <>
-      {/* HERO: text on dark ink, Dubai sunset photo on the right fading into it */}
+      {/* HERO: text on dark ink, meeting photo on the right fading into it */}
       <section className="relative isolate overflow-hidden bg-ink">
-        <div className="absolute inset-y-0 right-0 -z-20 w-full lg:w-[64%]">
+        <div className="absolute inset-y-0 right-0 -z-20 w-full overflow-hidden lg:w-[64%]">
           <Image
-            src="/images/hero-dubai-sunset.jpg"
-            alt="Dubai skyline with the Burj Khalifa at sunset"
+            src="/images/hero-meeting.jpg"
+            alt="HR consultants meeting with a client around a table"
             fill
             priority
             quality={90}
             sizes="(min-width: 1024px) 64vw, 100vw"
-            className="animate-kenburns object-cover object-[60%_center]"
+            className="animate-kenburns object-cover object-[78%_center]"
           />
+          {/* Light ink tint so the bright office photo sits with the dark hero and separates from the white header */}
+          <div className="absolute inset-0 hidden bg-gradient-to-b from-ink/45 via-ink/15 to-ink/35 lg:block" aria-hidden="true" />
           {/* Fade the photo into the ink background on the left (desktop) */}
-          <div className="absolute inset-y-0 left-0 hidden w-1/2 bg-gradient-to-r from-ink to-transparent lg:block" aria-hidden="true" />
+          <div className="absolute inset-y-0 -left-px hidden w-3/5 bg-gradient-to-r from-ink via-ink/60 to-transparent lg:block" aria-hidden="true" />
         </div>
         {/* Mobile / tablet: darken the full-bleed photo so text stays readable */}
         <div className="absolute inset-0 -z-10 bg-ink/75 lg:hidden" aria-hidden="true" />

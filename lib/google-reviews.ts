@@ -9,6 +9,8 @@ export type Review = {
   /** e.g. "2 months ago", as Google words it. */
   when: string;
   text: string;
+  /** True for reviews pulled from Google (shows the Google mark on the card). */
+  google?: boolean;
 };
 
 export type ReviewsData = {

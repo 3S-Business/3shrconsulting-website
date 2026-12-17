@@ -179,9 +179,9 @@ const serviceList: Omit<Service, "image" | "introImage">[] = [
     },
   },
   {
-    slug: "hr-in-a-box",
-    title: "HR in a Box",
-    short: "All the HR essentials in one complete, UAE Labour Law compliant package.",
+    slug: "hr-compliance-bundle",
+    title: "HR Compliance Bundle",
+    short: "A complete HR setup: ready-to-use templates, forms and letters aligned with UAE Labour Law.",
     icon: "box",
     group: "HR Solutions",
     accent: "magenta",
@@ -192,7 +192,7 @@ const serviceList: Omit<Service, "image" | "introImage">[] = [
       lead: "Save time, stay compliant and empower your people with ready-to-use HR resources, designed for businesses in the UAE.",
     },
     intro:
-      "Perfect for organisations without a dedicated HR team. HR in a Box gives you legally sound templates, forms, letters and a basic HR audit. Everything you need to run HR professionally from day one.",
+      "Perfect for organisations without a dedicated HR team. The HR Compliance Bundle gives you legally sound templates, forms, letters and a basic HR audit. Everything you need to run HR professionally from day one.",
     price: { label: "One-time investment", value: "5,000 AED", was: "10,000 AED", note: "Limited offer. No hidden costs." },
     featuresTitle: "What's included",
     features: [
@@ -202,9 +202,10 @@ const serviceList: Omit<Service, "image" | "introImage">[] = [
       { title: "HR Forms", text: "A comprehensive range of forms for evaluation, requests, disciplinary actions, termination, exit and more, across the employee lifecycle.", icon: "clipboard" },
       { title: "HR Templates", text: "Onboarding checklists, activity trackers and performance improvement resources. Templates for every HR eventuality.", icon: "folder" },
       { title: "HR Letters", text: "Up to 30 ready-to-use letter templates, fully compliant with UAE regulations. Prepare for every scenario with confidence.", icon: "mail" },
+      { title: "FAQs for Non-HR Managers", text: "Plain answers to the HR questions managers ask most, so they can act with confidence.", icon: "chat" },
     ],
     bullets: {
-      title: "Why HR in a Box",
+      title: "Why the HR Compliance Bundle",
       items: ["UAE Labour Law compliant", "Save time & reduce effort", "Professional & easy to use", "HR policy templates & documents", "FAQs for non-HR managers", "Supporting your business growth"],
     },
   },
@@ -328,8 +329,8 @@ const introImages: Record<string, string> = {
   recruitment: "/images/job-seekers.jpg",
   emiratisation: "/images/tier-mid.jpg",
   "hr-outsourcing": "/images/about-team.jpg",
-  "hr-in-a-box": "/images/why-compliance.jpg",
-  "hr-manual-handbook": "/images/svc-hr-in-a-box.jpg",
+  "hr-compliance-bundle": "/images/why-compliance.jpg",
+  "hr-manual-handbook": "/images/svc-hr-compliance-bundle.jpg",
   "hr-audit": "/images/ind-digital-marketing.jpg",
   "training-development": "/images/about-mission.jpg",
   "anti-harassment-training": "/images/svc-hr-outsourcing.jpg",
@@ -345,7 +346,11 @@ export const serviceGroups = ["Talent Acquisition", "HR Solutions", "Training"] 
 
 export const getService = (slug: string) => services.find((s) => s.slug === slug);
 
-export const testimonials = [
+/**
+ * Client / candidate testimonials shown in the reviews slider (after any live Google reviews).
+ * Add real reviews here — copy them word for word from Google or from the client, with their permission.
+ */
+export const testimonials: { name: string; role: string; quote: string; rating?: number }[] = [
   {
     name: "M Alshamsi",
     role: "Emirati Professional",

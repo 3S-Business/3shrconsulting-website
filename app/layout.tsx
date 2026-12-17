@@ -15,8 +15,8 @@ export const metadata: Metadata = {
     template: "%s | 3S HR Consulting",
   },
   description:
-    "3S HR Consulting is your one-stop HR partner in the UAE: recruitment, Emiratisation, HR outsourcing, HR in a Box, HR audits, employee handbooks and training for start-ups, SMEs and growing companies.",
-  keywords: ["HR consulting Dubai", "HR outsourcing UAE", "Emiratisation recruitment", "HR in a Box", "HR audit UAE", "recruitment agency Dubai"],
+    "3S HR Consulting is your one-stop HR partner in the UAE: recruitment, Emiratisation, HR outsourcing, HR Compliance Bundle, HR audits, employee handbooks and training for start-ups, SMEs and growing companies.",
+  keywords: ["HR consulting Dubai", "HR outsourcing UAE", "Emiratisation recruitment", "HR compliance UAE", "HR audit UAE", "recruitment agency Dubai"],
   openGraph: {
     title: "3S HR Consulting | Your HR Partner in the UAE",
     description: "Recruitment, Emiratisation, HR outsourcing, HR audits and complete HR setup for UAE businesses.",

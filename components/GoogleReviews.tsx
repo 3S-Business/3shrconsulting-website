@@ -28,9 +28,14 @@ export async function GoogleReviews({
 } = {}) {
   const google = await getGoogleReviews();
 
-  const reviews: Review[] = google
-    ? google.reviews
-    : testimonials.map((t) => ({ author: t.name, rating: 5, when: t.role, text: t.quote }));
+  // Google returns at most 5 reviews, so the testimonials from lib/content.ts are added after them
+  // (skipping anyone who already appears in the Google list).
+  const fromGoogle: Review[] = (google?.reviews ?? []).map((r) => ({ ...r, google: true }));
+  const seen = new Set(fromGoogle.map((r) => r.author.trim().toLowerCase()));
+  const own: Review[] = testimonials
+    .filter((t) => !seen.has(t.name.trim().toLowerCase()))
+    .map((t) => ({ author: t.name, rating: t.rating ?? 5, when: t.role, text: t.quote, google: false }));
+  const reviews = [...fromGoogle, ...own];
 
   return (
     <section className="relative overflow-hidden bg-mist py-24">
@@ -79,8 +84,8 @@ export async function GoogleReviews({
 
         {/* Review cards */}
         <Reveal className="mt-12">
-          <ReviewsCarousel reviews={reviews} google={!!google} />
-          {google && <p className="mt-4 text-xs text-body/70">Reviews are shown as published on Google.</p>}
+          <ReviewsCarousel reviews={reviews} google={false} />
+          {google && <p className="mt-4 text-xs text-body/70">Reviews marked with the Google logo are shown as published on Google.</p>}
         </Reveal>
       </div>
     </section>

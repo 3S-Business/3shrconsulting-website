@@ -81,19 +81,31 @@ function ReviewCard({ r, index, google }: { r: Review; index: number; google: bo
   );
 }
 
-/** Horizontally scrolling review cards with arrows and dots (scroll-snap, swipeable on touch). */
+/**
+ * Review slider: moves one card at a time, autoplays (pauses on hover, focus or touch, and never runs for
+ * reduced-motion users), loops back to the start, and can be swiped on touch or dragged with a mouse.
+ */
 export function ReviewsCarousel({ reviews, google }: { reviews: Review[]; google: boolean }) {
   const track = useRef<HTMLDivElement>(null);
-  const [page, setPage] = useState(0);
-  const [pages, setPages] = useState(1);
+  const [index, setIndex] = useState(0);
+  const [stops, setStops] = useState(1);
+  const [paused, setPaused] = useState(false);
+  const drag = useRef<{ x: number; left: number; moved: boolean } | null>(null);
+
+  const step = useCallback(() => {
+    const first = track.current?.firstElementChild as HTMLElement | null;
+    return first ? first.offsetWidth : 1;
+  }, []);
 
   const measure = useCallback(() => {
     const el = track.current;
     if (!el) return;
-    const total = Math.max(1, Math.ceil(el.scrollWidth / el.clientWidth - 0.05));
-    setPages(total);
-    setPage(Math.min(total - 1, Math.round(el.scrollLeft / el.clientWidth)));
-  }, []);
+    const w = step();
+    const visible = Math.max(1, Math.round(el.clientWidth / w));
+    const total = Math.max(1, reviews.length - visible + 1);
+    setStops(total);
+    setIndex(Math.min(total - 1, Math.round(el.scrollLeft / w)));
+  }, [reviews.length, step]);
 
   useEffect(() => {
     measure();
@@ -101,56 +113,111 @@ export function ReviewsCarousel({ reviews, google }: { reviews: Review[]; google
     return () => window.removeEventListener("resize", measure);
   }, [measure]);
 
-  const go = (dir: number) => {
+  const goTo = useCallback(
+    (i: number) => {
+      const el = track.current;
+      if (!el) return;
+      const target = ((i % stops) + stops) % stops;
+      el.scrollTo({ left: target * step(), behavior: "smooth" });
+    },
+    [stops, step],
+  );
+
+  // Autoplay
+  useEffect(() => {
+    if (paused || stops < 2) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const t = window.setInterval(() => goTo(index + 1), 5000);
+    return () => window.clearInterval(t);
+  }, [paused, stops, index, goTo]);
+
+  // Mouse drag (touch devices already swipe natively)
+  const onPointerDown = (e: React.PointerEvent) => {
+    if (e.pointerType !== "mouse" || !track.current) return;
+    drag.current = { x: e.clientX, left: track.current.scrollLeft, moved: false };
+    track.current.style.scrollSnapType = "none";
+    track.current.style.scrollBehavior = "auto";
+  };
+  const onPointerMove = (e: React.PointerEvent) => {
+    const d = drag.current;
+    if (!d || !track.current) return;
+    const dx = e.clientX - d.x;
+    if (Math.abs(dx) > 4) d.moved = true;
+    track.current.scrollLeft = d.left - dx;
+  };
+  const endDrag = () => {
     const el = track.current;
-    if (!el) return;
-    el.scrollBy({ left: dir * el.clientWidth, behavior: "smooth" });
+    if (!drag.current || !el) return;
+    drag.current = null;
+    el.style.scrollSnapType = "";
+    el.style.scrollBehavior = "";
+    goTo(Math.round(el.scrollLeft / step()));
   };
 
+  const arrow =
+    "grid size-11 place-items-center border border-ink/10 bg-white text-ink transition hover:border-magenta hover:bg-magenta hover:text-white";
+
   return (
-    <div>
+    <div
+      onMouseEnter={() => setPaused(true)}
+      onMouseLeave={() => {
+        setPaused(false);
+        endDrag();
+      }}
+      onFocus={() => setPaused(true)}
+      onBlur={() => setPaused(false)}
+      onTouchStart={() => setPaused(true)}
+      role="region"
+      aria-roledescription="carousel"
+      aria-label="Client reviews"
+    >
       <div
         ref={track}
         onScroll={measure}
-        className="-mx-3 flex snap-x snap-mandatory overflow-x-auto scroll-smooth pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+        onPointerDown={onPointerDown}
+        onPointerMove={onPointerMove}
+        onPointerUp={endDrag}
+        onClickCapture={(e) => {
+          if (drag.current?.moved) e.preventDefault();
+        }}
+        className="-mx-3 flex cursor-grab snap-x snap-mandatory overflow-x-auto scroll-smooth pb-2 select-none active:cursor-grabbing [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
       >
         {reviews.map((r, i) => (
-          <div key={`${r.author}-${i}`} className="w-full shrink-0 snap-start px-3 py-2 md:w-1/2 lg:w-1/3">
-            <ReviewCard r={r} index={i} google={google} />
+          <div
+            key={`${r.author}-${i}`}
+            className="w-[88%] shrink-0 snap-start px-3 py-2 sm:w-1/2 lg:w-1/3"
+            aria-roledescription="slide"
+            aria-label={`${i + 1} of ${reviews.length}`}
+          >
+            <ReviewCard r={r} index={i} google={r.google ?? google} />
           </div>
         ))}
       </div>
 
-      {pages > 1 && (
-        <div className="mt-6 flex items-center justify-between">
-          <div className="flex gap-2">
-            {Array.from({ length: pages }).map((_, i) => (
-              <button
-                key={i}
-                type="button"
-                aria-label={`Go to slide ${i + 1}`}
-                onClick={() => track.current?.scrollTo({ left: i * track.current.clientWidth, behavior: "smooth" })}
-                className={`h-1.5 transition-all duration-500 ${i === page ? "bg-brand w-8" : "w-4 bg-ink/15 hover:bg-ink/30"}`}
-              />
-            ))}
+      {stops > 1 && (
+        <div className="mt-8 flex items-center justify-between gap-6">
+          <div className="flex items-center gap-4">
+            <span className="font-display text-sm font-semibold text-ink tabular-nums">
+              {String(index + 1).padStart(2, "0")}
+              <span className="text-body/50"> / {String(stops).padStart(2, "0")}</span>
+            </span>
+            <div className="hidden gap-2 sm:flex">
+              {Array.from({ length: stops }).map((_, i) => (
+                <button
+                  key={i}
+                  type="button"
+                  aria-label={`Go to review ${i + 1}`}
+                  onClick={() => goTo(i)}
+                  className={`h-1.5 transition-all duration-500 ${i === index ? "bg-brand w-8" : "w-4 bg-ink/15 hover:bg-ink/30"}`}
+                />
+              ))}
+            </div>
           </div>
           <div className="flex gap-2">
-            <button
-              type="button"
-              onClick={() => go(-1)}
-              disabled={page === 0}
-              aria-label="Previous reviews"
-              className="grid size-11 place-items-center border border-ink/10 bg-white text-ink transition hover:border-magenta hover:text-magenta disabled:opacity-40 disabled:hover:border-ink/10 disabled:hover:text-ink"
-            >
+            <button type="button" onClick={() => goTo(index - 1)} aria-label="Previous review" className={arrow}>
               <Icon name="arrow" className="size-4 rotate-180" />
             </button>
-            <button
-              type="button"
-              onClick={() => go(1)}
-              disabled={page >= pages - 1}
-              aria-label="Next reviews"
-              className="grid size-11 place-items-center border border-ink/10 bg-white text-ink transition hover:border-magenta hover:text-magenta disabled:opacity-40 disabled:hover:border-ink/10 disabled:hover:text-ink"
-            >
+            <button type="button" onClick={() => goTo(index + 1)} aria-label="Next review" className={arrow}>
               <Icon name="arrow" className="size-4" />
             </button>
           </div>

@@ -8,7 +8,7 @@ import { emiratiTiers, getService } from "@/lib/content";
 
 export const metadata: Metadata = {
   title: "HR Solutions Pricing",
-  description: "Simple, transparent pricing for HR in a Box, HR Manual Handbook, recruitment, Emiratisation hiring and monthly HR outsourcing in the UAE.",
+  description: "Simple, transparent pricing for the HR Compliance Bundle, HR Manual Handbook, recruitment, Emiratisation hiring and monthly HR outsourcing in the UAE.",
 };
 
 function PriceRows({ slug }: { slug: string }) {
@@ -60,8 +60,8 @@ export default function PricingPage() {
         <div className="mt-14 grid gap-8 lg:grid-cols-2">
           {[
             {
-              slug: "hr-in-a-box",
-              title: "HR in a Box",
+              slug: "hr-compliance-bundle",
+              title: "HR Compliance Bundle",
               sub: "Complete HR setup for your business",
               items: ["HR policy templates & documents", "30 HR forms & letters", "FAQs for non-HR managers", "Employment & recruitment templates", "Basic HR audit (5 employees)"],
               was: "10,000 AED",

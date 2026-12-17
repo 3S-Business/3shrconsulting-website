@@ -3,7 +3,7 @@ import { ContactForm } from "@/components/ContactForm";
 import { Icon } from "@/components/Icon";
 import { Reveal } from "@/components/Reveal";
 import Image from "next/image";
-import { PageHero, SectionHeading } from "@/components/ui";
+import { PageHero } from "@/components/ui";
 import { GoogleReviews } from "@/components/GoogleReviews";
 import { site } from "@/lib/content";
 
@@ -11,13 +11,6 @@ export const metadata: Metadata = {
   title: "Job Seekers",
   description: "Looking for your next role in the UAE? Submit your CV to 3S HR Consulting, including opportunities for Emirati talent.",
 };
-
-const steps = [
-  { icon: "file" as const, title: "Share your details", text: "Send us your CV and tell us about the role you're looking for." },
-  { icon: "search-user" as const, title: "We match you", text: "Our team matches your profile with suitable opportunities across the UAE." },
-  { icon: "chat" as const, title: "Interview support", text: "We prepare you for interviews and keep you updated at every stage." },
-  { icon: "handshake" as const, title: "Land the offer", text: "We help with offer negotiation and a smooth onboarding." },
-];
 
 export default function JobSeekersPage() {
   return (
@@ -33,22 +26,6 @@ export default function JobSeekersPage() {
           Submit your CV <Icon name="arrow" className="size-4 rotate-90" />
         </a>
       </PageHero>
-
-      <section className="container-x py-20">
-        <SectionHeading eyebrow="How it works" title="Your journey" highlight="with us." />
-        <div className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-          {steps.map((s, i) => (
-            <Reveal key={s.title} delay={i * 110} className="card group text-center">
-              <span className="bg-brand mx-auto grid size-16 place-items-center rounded-none text-white transition duration-500 group-hover:rotate-6">
-                <Icon name={s.icon} className="size-7" />
-              </span>
-              <p className="mt-2 font-display text-xs font-bold text-magenta">STEP {i + 1}</p>
-              <h3 className="mt-3 text-lg font-semibold">{s.title}</h3>
-              <p className="mt-2 text-sm leading-relaxed">{s.text}</p>
-            </Reveal>
-          ))}
-        </div>
-      </section>
 
       <section className="bg-gradient-to-r from-orange/10 via-magenta/5 to-violet/10 py-16">
         <Reveal className="container-x flex flex-col items-center gap-6 text-center md:flex-row md:text-left">
