@@ -17,6 +17,12 @@ const nextConfig: NextConfig = {
     return [
       { source: "/services/hr-in-a-box", destination: "/services/hr-compliance-bundle", permanent: true },
       { source: "/services/hr-manual-handbook", destination: "/services/hr-handbook", permanent: true },
+      // Short link to send clients: <site>/review opens Google's "write a review" box for 3S HR Consulting.
+      {
+        source: "/review",
+        destination: "https://search.google.com/local/writereview?placeid=ChIJScF3t11DXz4RI5fsZcdoRBo",
+        permanent: false,
+      },
     ];
   },
   turbopack: {

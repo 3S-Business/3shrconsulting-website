@@ -19,6 +19,8 @@ export type ReviewsData = {
   count: number;
   /** The business's Google Maps page, for "See all reviews" / "Write a review". */
   url: string;
+  /** Opens Google's "write a review" box for the business directly. */
+  writeReviewUrl: string;
   reviews: Review[];
 };
 
@@ -80,6 +82,7 @@ export async function getGoogleReviews(): Promise<ReviewsData | null> {
       rating: data.rating,
       count: data.userRatingCount ?? reviews.length,
       url: data.googleMapsUri ?? `https://www.google.com/maps/place/?q=place_id:${placeId}`,
+      writeReviewUrl: `https://search.google.com/local/writereview?placeid=${encodeURIComponent(placeId)}`,
       reviews,
     };
   } catch (err) {

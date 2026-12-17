@@ -65,7 +65,7 @@ export async function GoogleReviews({
                   </p>
                 </div>
                 <div className="flex flex-col gap-2 sm:border-l sm:border-ink/8 sm:pl-6">
-                  <a href={google.url} target="_blank" rel="noopener noreferrer" className="btn btn-primary !px-5 !py-2.5">
+                  <a href={google.writeReviewUrl} target="_blank" rel="noopener noreferrer" className="btn btn-primary !px-5 !py-2.5">
                     Review us on Google
                   </a>
                   <a
