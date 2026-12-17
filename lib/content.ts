@@ -155,6 +155,7 @@ const serviceList: Omit<Service, "image" | "introImage">[] = [
     featuresTitle: "Areas of support",
     features: [
       { title: "HR Administration", text: "Employee lifecycle, time & attendance, records, policy, compliance and reporting.", icon: "folder" },
+      { title: "Payroll", text: "Accurate monthly payroll, WPS salary processing, deductions and end-of-service calculations.", icon: "wallet" },
       { title: "New Hire Orientation", text: "Welcoming and onboarding new employees the right way.", icon: "sparkle" },
       { title: "Employee Files", text: "Accurate, compliant and well-organised employee documentation.", icon: "file" },
       { title: "Disciplinary Actions", text: "Fair, documented and legally compliant disciplinary processes.", icon: "scale" },
@@ -192,13 +193,12 @@ const serviceList: Omit<Service, "image" | "introImage">[] = [
       lead: "Save time, stay compliant and empower your people with ready-to-use HR resources, designed for businesses in the UAE.",
     },
     intro:
-      "Perfect for organisations without a dedicated HR team. The HR Compliance Bundle gives you legally sound templates, forms, letters and a basic HR audit. Everything you need to run HR professionally from day one.",
+      "Perfect for organisations without a dedicated HR team. The HR Compliance Bundle gives you legally sound templates, forms and letters. Everything you need to run HR professionally from day one.",
     price: { label: "One-time investment", value: "5,000 AED", was: "10,000 AED", note: "Limited offer. No hidden costs." },
     featuresTitle: "What's included",
     features: [
       { title: "Employment Templates", text: "Personalised offer letter and employment contract for new hires. Legally sound templates aligned with UAE Labour Law (MOHRE compliant).", icon: "file" },
-      { title: "Recruitment Process", text: "Interview evaluation form, telephone interview evaluation form and job description template to attract and select the right talent.", icon: "search-user" },
-      { title: "Basic HR Audit", text: "We take a random sample of 5 employees, audit them and provide a basic HR compliance report with key recommendations.", icon: "check-badge" },
+      { title: "Recruitment Templates", text: "Evaluation forms for in-person and telephone interviews, plus a job description template to attract and select the right talent.", icon: "search-user" },
       { title: "HR Forms", text: "A comprehensive range of forms for evaluation, requests, disciplinary actions, termination, exit and more, across the employee lifecycle.", icon: "clipboard" },
       { title: "HR Templates", text: "Onboarding checklists, activity trackers and performance improvement resources. Templates for every HR eventuality.", icon: "folder" },
       { title: "HR Letters", text: "Up to 30 ready-to-use letter templates, fully compliant with UAE regulations. Prepare for every scenario with confidence.", icon: "mail" },
@@ -210,20 +210,20 @@ const serviceList: Omit<Service, "image" | "introImage">[] = [
     },
   },
   {
-    slug: "hr-manual-handbook",
-    title: "HR Manual Handbook",
+    slug: "hr-handbook",
+    title: "HR Handbook",
     short: "A comprehensive employee handbook aligned with UAE Labour Law.",
     icon: "book",
     group: "HR Solutions",
     accent: "orange",
     hero: {
-      eyebrow: "HR Manual Handbook",
+      eyebrow: "HR Handbook",
       title: "One handbook.",
       highlight: "Every policy covered.",
       lead: "A clear, comprehensive policy guide aligned with UAE Labour Law, so your people know their rights, responsibilities and how your workplace works.",
     },
     intro:
-      "Your HR Manual Handbook sets expectations, protects your business and builds a consistent culture. We tailor it to your organisation, covering leave, compensation, working hours, rights and responsibilities, confidentiality and ethics.",
+      "Your HR Handbook sets expectations, protects your business and builds a consistent culture. We tailor it to your organisation, covering leave, compensation, working hours, rights and responsibilities, confidentiality and ethics.",
     price: { label: "Special offer", value: "5,000 AED", was: "12,000 AED" },
     featuresTitle: "Comprehensive coverage",
     features: [
@@ -330,7 +330,7 @@ const introImages: Record<string, string> = {
   emiratisation: "/images/tier-mid.jpg",
   "hr-outsourcing": "/images/about-team.jpg",
   "hr-compliance-bundle": "/images/why-compliance.jpg",
-  "hr-manual-handbook": "/images/svc-hr-compliance-bundle.jpg",
+  "hr-handbook": "/images/svc-hr-compliance-bundle.jpg",
   "hr-audit": "/images/ind-digital-marketing.jpg",
   "training-development": "/images/about-mission.jpg",
   "anti-harassment-training": "/images/svc-hr-outsourcing.jpg",

@@ -8,7 +8,7 @@ import { serviceGroups, services } from "@/lib/content";
 
 export const metadata: Metadata = {
   title: "HR Services",
-  description: "Recruitment, Emiratisation, HR outsourcing, HR Compliance Bundle, HR Manual Handbook, HR Audit and HR training for UAE businesses.",
+  description: "Recruitment, Emiratisation, HR outsourcing, HR Compliance Bundle, HR Handbook, HR Audit and HR training for UAE businesses.",
 };
 
 export default function ServicesPage() {

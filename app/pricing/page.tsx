@@ -8,7 +8,7 @@ import { emiratiTiers, getService } from "@/lib/content";
 
 export const metadata: Metadata = {
   title: "HR Solutions Pricing",
-  description: "Simple, transparent pricing for the HR Compliance Bundle, HR Manual Handbook, recruitment, Emiratisation hiring and monthly HR outsourcing in the UAE.",
+  description: "Simple, transparent pricing for the HR Compliance Bundle, HR Handbook, recruitment, Emiratisation hiring and monthly HR outsourcing in the UAE.",
 };
 
 function PriceRows({ slug }: { slug: string }) {
@@ -63,14 +63,14 @@ export default function PricingPage() {
               slug: "hr-compliance-bundle",
               title: "HR Compliance Bundle",
               sub: "Complete HR setup for your business",
-              items: ["HR policy templates & documents", "30 HR forms & letters", "FAQs for non-HR managers", "Employment & recruitment templates", "Basic HR audit (5 employees)"],
+              items: ["HR policy templates & documents", "30 HR forms & letters", "FAQs for non-HR managers", "Employment & recruitment templates"],
               was: "10,000 AED",
               badge: "Limited offer",
               tag: "One-time investment",
             },
             {
-              slug: "hr-manual-handbook",
-              title: "HR Manual Handbook",
+              slug: "hr-handbook",
+              title: "HR Handbook",
               sub: "Comprehensive coverage, UAE Labour Law aligned",
               items: ["Employee rights & responsibilities", "Payroll & operations", "Benefits", "Technology", "Workplace information", "Professional conduct", "Safety"],
               was: "12,000 AED",

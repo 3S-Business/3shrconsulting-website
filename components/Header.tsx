@@ -11,17 +11,15 @@ import { services, serviceGroups, site } from "@/lib/content";
 const menuServices = services;
 
 const nav = [
-  { href: "/services/emiratisation", label: "Emiratisation" },
   { href: "/pricing", label: "Pricing" },
-  { href: "/job-seekers", label: "Job Seekers" },
   { href: "/about", label: "About" },
   { href: "/contact", label: "Contact" },
 ];
 
-/** Whether a nav href matches the current path. "Services" covers every service page except Emiratisation, which has its own item. */
+/** Whether a nav href matches the current path. "Services" covers every service page. */
 function isActive(pathname: string, href: string) {
   if (href === "/") return pathname === "/";
-  if (href === "/services") return pathname.startsWith("/services") && !pathname.startsWith("/services/emiratisation");
+  if (href === "/services") return pathname.startsWith("/services");
   return pathname === href || pathname.startsWith(`${href}/`);
 }
 
