@@ -20,7 +20,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "3S HR Consulting | Your HR Partner in the UAE",
     description: "Recruitment, Emiratisation, HR outsourcing, HR audits and complete HR setup for UAE businesses.",
-    images: ["/logo.jpg"],
+    images: ["/logo.png"],
     type: "website",
   },
 };

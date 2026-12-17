@@ -30,7 +30,7 @@ export default function AboutPage() {
               <div className="absolute inset-0 bg-gradient-to-tr from-violet/30 to-transparent mix-blend-multiply" />
             </div>
             <div className="absolute -top-6 -left-4 rounded-none bg-white p-3 shadow-xl sm:-left-8">
-              <Image src="/logo.jpg" alt="3S HR Consulting" width={698} height={495} className="h-14 w-auto" />
+              <Image src="/logo.png" alt="3S HR Consulting" width={659} height={428} className="h-14 w-auto" />
             </div>
             <div className="bg-panel absolute -right-4 -bottom-6 rounded-none px-6 py-4 text-white shadow-xl sm:-right-8">
               <p className="text-xs text-white/70">Based in</p>

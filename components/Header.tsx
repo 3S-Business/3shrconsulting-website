@@ -97,10 +97,10 @@ export function Header() {
         <div className={`container-x flex items-center justify-between transition-all duration-500 ${scrolled ? "h-16" : "h-20"}`}>
           <Link href="/" onClick={close} className="relative shrink-0" aria-label="3S HR Consulting home">
             <Image
-              src="/logo.jpg"
+              src="/logo.png"
               alt="3S HR Consulting – Your HR Partner"
-              width={698}
-              height={495}
+              width={659}
+              height={428}
               priority
               className={`w-auto transition-all duration-500 ${scrolled ? "h-12" : "h-16"}`}
             />
@@ -232,7 +232,7 @@ export function Header() {
           }`}
         >
           <div className="flex items-center justify-between border-b border-ink/8 px-5 py-4">
-            <Image src="/logo.jpg" alt="3S HR Consulting" width={698} height={495} className="h-12 w-auto" />
+            <Image src="/logo.png" alt="3S HR Consulting" width={659} height={428} className="h-12 w-auto" />
             <button type="button" onClick={close} aria-label="Close menu" className="grid size-10 place-items-center rounded-none bg-mist text-ink">
               <Icon name="close" />
             </button>

@@ -11,9 +11,7 @@ export function Footer() {
 
       <div className="container-x relative grid gap-12 py-16 md:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1.2fr]">
         <div>
-          <div className="inline-block rounded-none bg-white p-3">
-            <Image src="/logo.jpg" alt="3S HR Consulting" width={698} height={495} className="h-16 w-auto" />
-          </div>
+          <Image src="/logo-light.png" alt="3S HR Consulting" width={659} height={428} className="h-20 w-auto" />
           <p className="mt-6 max-w-xs text-sm leading-relaxed">
             A one-stop HR solution provider in the UAE, helping start-ups, SMEs and growing companies build their HR foundation the right way.
           </p>
