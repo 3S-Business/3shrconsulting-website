@@ -1,36 +1,66 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# 3S HR Consulting — Website
 
-## Getting Started
+The website for [3S HR Consulting](https://3shrconsulting.com), an HR consultancy in Dubai, UAE.
+Built with Next.js 16 (App Router, Cache Components), React 19, TypeScript and Tailwind CSS 4.
 
-First, run the development server:
+## Getting started
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev      # http://localhost:3000
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Other scripts:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+npm run build    # production build
+npm run start    # serve the production build
+npm run lint     # ESLint
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Project structure
 
-## Learn More
+```
+app/                  Pages (App Router)
+  page.tsx            Home
+  about/              About us (incl. client logo wall)
+  services/           All services + one page per service (services/[slug])
+  pricing/            Pricing
+  job-seekers/        Job seekers / CV submission
+  contact/            Contact
+  globals.css         Theme colours, fonts and shared utilities (btn, card, eyebrow…)
+components/           Shared UI: Header, Footer, cards, reviews, contact form, scroll animations
+lib/
+  content.ts          All site content: contact details, services, pricing, clients, testimonials…
+  google-reviews.ts   Live Google reviews (see below)
+public/images/        Photos, service images and client logos (public/images/clients)
+```
 
-To learn more about Next.js, take a look at the following resources:
+Most text changes — services, prices, contact details, client list, testimonials — are made in
+`lib/content.ts`, not in the page files.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Google reviews
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+The reviews section on the Home and Job Seekers pages pulls live reviews from the business's Google
+profile through the **Google Places API (New)**. Without the keys below, it shows the testimonials from
+`lib/content.ts` instead.
 
-## Deploy on Vercel
+1. In Google Cloud Console, enable **Places API (New)** and create an API key (restrict it to that API).
+2. Find the business's Place ID with Google's
+   [Place ID Finder](https://developers.google.com/maps/documentation/places/web-service/place-id).
+3. Create `.env.local` in the project root (and add the same variables to your hosting environment):
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+   ```
+   GOOGLE_PLACES_API_KEY=your-api-key
+   GOOGLE_PLACE_ID=your-place-id
+   ```
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+4. Restart the server. Reviews are cached for a day; Google returns at most 5 reviews per request.
+
+`.env*` files are git-ignored, so the key is never committed.
+
+## Design notes
+
+- Brand colours (ink, indigo, violet, magenta, orange, sun, sky) are defined in `app/globals.css`.
+- Buttons, cards and images use square corners throughout.
+- Headings use Poppins, body text uses Inter (loaded in `app/layout.tsx`).

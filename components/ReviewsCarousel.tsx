@@ -1,0 +1,161 @@
+"use client";
+
+import Image from "next/image";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { Icon } from "./Icon";
+import type { Review } from "@/lib/google-reviews";
+
+export function GoogleG({ className = "size-6" }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 48 48" className={className} aria-hidden="true">
+      <path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.6-.4-3.9z" />
+      <path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z" />
+      <path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z" />
+      <path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.6-.4-3.9z" />
+    </svg>
+  );
+}
+
+export function Stars({ n, className = "size-4" }: { n: number; className?: string }) {
+  return (
+    <span className="flex gap-0.5" role="img" aria-label={`${n} out of 5 stars`}>
+      {Array.from({ length: 5 }).map((_, i) => (
+        <svg key={i} viewBox="0 0 24 24" className={`${className} ${i < Math.round(n) ? "fill-[#fbbc04]" : "fill-ink/10"}`} aria-hidden="true">
+          <path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1L12 2Z" />
+        </svg>
+      ))}
+    </span>
+  );
+}
+
+const avatarGrads = ["from-magenta to-[#b42fd0]", "from-orange to-sun", "from-violet to-indigo", "from-sky to-violet"];
+
+function ReviewCard({ r, index, google }: { r: Review; index: number; google: boolean }) {
+  const [open, setOpen] = useState(false);
+  const long = r.text.length > 220;
+
+  return (
+    <article className="group relative flex h-full flex-col border border-ink/8 bg-white p-8 shadow-[0_8px_24px_-12px_rgba(27,20,100,0.12)] transition-all duration-500 hover:-translate-y-1 hover:shadow-[0_24px_48px_-20px_rgba(91,79,208,0.35)]">
+      <span className="bg-brand absolute inset-x-0 top-0 h-0.5 origin-left scale-x-0 transition-transform duration-500 group-hover:scale-x-100" />
+
+      <div className="flex items-center justify-between">
+        <Stars n={r.rating} />
+        {google ? (
+          <GoogleG className="size-5 shrink-0" />
+        ) : (
+          <Icon name="quote" className="size-7 shrink-0 text-magenta/20" />
+        )}
+      </div>
+
+      <div className="mt-5 flex-1">
+        <p className={`text-[15px] leading-relaxed text-ink/85 ${long && !open ? "line-clamp-5" : ""}`}>{r.text}</p>
+        {long && (
+          <button type="button" onClick={() => setOpen((v) => !v)} className="mt-2 text-sm font-semibold text-magenta hover:underline">
+            {open ? "Show less" : "Read more"}
+          </button>
+        )}
+      </div>
+
+      <div className="mt-7 flex items-center gap-3 border-t border-ink/8 pt-5">
+        {r.photo ? (
+          <Image src={r.photo} alt="" width={44} height={44} className="size-11 shrink-0 object-cover" />
+        ) : (
+          <span
+            className={`grid size-11 shrink-0 place-items-center bg-gradient-to-br ${avatarGrads[index % avatarGrads.length]} font-display font-bold text-white`}
+          >
+            {r.author.trim().charAt(0).toUpperCase()}
+          </span>
+        )}
+        <div className="min-w-0 flex-1">
+          {r.authorUrl ? (
+            <a href={r.authorUrl} target="_blank" rel="noopener noreferrer" className="block truncate font-semibold text-ink hover:text-magenta">
+              {r.author}
+            </a>
+          ) : (
+            <p className="truncate font-semibold text-ink">{r.author}</p>
+          )}
+          {r.when && <p className="text-xs text-body/80">{r.when}</p>}
+        </div>
+      </div>
+    </article>
+  );
+}
+
+/** Horizontally scrolling review cards with arrows and dots (scroll-snap, swipeable on touch). */
+export function ReviewsCarousel({ reviews, google }: { reviews: Review[]; google: boolean }) {
+  const track = useRef<HTMLDivElement>(null);
+  const [page, setPage] = useState(0);
+  const [pages, setPages] = useState(1);
+
+  const measure = useCallback(() => {
+    const el = track.current;
+    if (!el) return;
+    const total = Math.max(1, Math.ceil(el.scrollWidth / el.clientWidth - 0.05));
+    setPages(total);
+    setPage(Math.min(total - 1, Math.round(el.scrollLeft / el.clientWidth)));
+  }, []);
+
+  useEffect(() => {
+    measure();
+    window.addEventListener("resize", measure);
+    return () => window.removeEventListener("resize", measure);
+  }, [measure]);
+
+  const go = (dir: number) => {
+    const el = track.current;
+    if (!el) return;
+    el.scrollBy({ left: dir * el.clientWidth, behavior: "smooth" });
+  };
+
+  return (
+    <div>
+      <div
+        ref={track}
+        onScroll={measure}
+        className="-mx-3 flex snap-x snap-mandatory overflow-x-auto scroll-smooth pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+      >
+        {reviews.map((r, i) => (
+          <div key={`${r.author}-${i}`} className="w-full shrink-0 snap-start px-3 py-2 md:w-1/2 lg:w-1/3">
+            <ReviewCard r={r} index={i} google={google} />
+          </div>
+        ))}
+      </div>
+
+      {pages > 1 && (
+        <div className="mt-6 flex items-center justify-between">
+          <div className="flex gap-2">
+            {Array.from({ length: pages }).map((_, i) => (
+              <button
+                key={i}
+                type="button"
+                aria-label={`Go to slide ${i + 1}`}
+                onClick={() => track.current?.scrollTo({ left: i * track.current.clientWidth, behavior: "smooth" })}
+                className={`h-1.5 transition-all duration-500 ${i === page ? "bg-brand w-8" : "w-4 bg-ink/15 hover:bg-ink/30"}`}
+              />
+            ))}
+          </div>
+          <div className="flex gap-2">
+            <button
+              type="button"
+              onClick={() => go(-1)}
+              disabled={page === 0}
+              aria-label="Previous reviews"
+              className="grid size-11 place-items-center border border-ink/10 bg-white text-ink transition hover:border-magenta hover:text-magenta disabled:opacity-40 disabled:hover:border-ink/10 disabled:hover:text-ink"
+            >
+              <Icon name="arrow" className="size-4 rotate-180" />
+            </button>
+            <button
+              type="button"
+              onClick={() => go(1)}
+              disabled={page >= pages - 1}
+              aria-label="Next reviews"
+              className="grid size-11 place-items-center border border-ink/10 bg-white text-ink transition hover:border-magenta hover:text-magenta disabled:opacity-40 disabled:hover:border-ink/10 disabled:hover:text-ink"
+            >
+              <Icon name="arrow" className="size-4" />
+            </button>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}
