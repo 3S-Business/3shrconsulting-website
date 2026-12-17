@@ -51,7 +51,6 @@ export function Footer() {
               ["/about", "About Us"],
               ["/services", "All Services"],
               ["/pricing", "Pricing"],
-              ["/job-seekers", "Job Seekers"],
               ["/contact", "Contact Us"],
             ].map(([href, label]) => (
               <li key={href}>
