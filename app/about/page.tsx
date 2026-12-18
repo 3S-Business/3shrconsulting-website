@@ -118,13 +118,13 @@ export default function AboutPage() {
                       alt={c.name}
                       fill
                       sizes="(min-width: 1024px) 180px, (min-width: 640px) 25vw, 45vw"
-                      className="object-contain mix-blend-multiply transition duration-500 group-hover:scale-105 lg:opacity-60 lg:grayscale lg:group-hover:opacity-100 lg:group-hover:grayscale-0"
+                      className="object-contain mix-blend-multiply transition duration-500 group-hover:scale-105 lg:opacity-80 lg:grayscale lg:group-hover:opacity-100 lg:group-hover:grayscale-0"
                     />
                   </div>
                   <span className="bg-brand absolute inset-x-0 bottom-0 h-0.5 origin-left scale-x-0 transition-transform duration-500 group-hover:scale-x-100" />
                 </li>
               ))}
-              <li className="bg-panel relative col-span-1 flex flex-col justify-center overflow-hidden p-6 text-white sm:col-span-3 md:col-span-1 lg:col-span-3">
+              <li className="bg-panel relative col-span-1 flex flex-col justify-center overflow-hidden p-6 text-white sm:col-span-3 md:col-span-3 lg:col-span-3">
                 <p className="font-display text-xl font-semibold !text-white">Your company could be next.</p>
                 <Link href="/contact" className="mt-3 inline-flex items-center gap-2 text-sm font-semibold text-sun transition hover:gap-3">
                   Book A Consultation <Icon name="arrow" className="size-4" />

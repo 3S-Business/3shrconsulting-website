@@ -33,7 +33,7 @@ components/           Shared UI: Header, Footer, cards, reviews, contact form, s
 lib/
   content.ts          All site content: contact details, services, pricing, clients, testimonials…
   google-reviews.ts   Live Google reviews (see below)
-public/images/        Photos, service images and client logos (public/images/clients)
+public/images/        Photos, service images and client logos (public/images/client-logos)
 ```
 
 Most text changes — services, prices, contact details, client list, testimonials — are made in
