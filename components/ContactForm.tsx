@@ -1,37 +1,99 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
 import { Icon, SocialIcon } from "./Icon";
 import { services, site } from "@/lib/content";
 
+type Status = { status: "idle" | "success" | "error"; message: string };
+
+/** Web3Forms access key: public by design (it can only deliver to the inbox it was created for). */
+const WEB3FORMS_KEY = process.env.NEXT_PUBLIC_WEB3FORMS_KEY;
+
+/** Form fields that are not part of the enquiry itself. */
+const INTERNAL = new Set(["botcheck"]);
+
 /**
- * Enquiry form. There is no backend yet, so on submit it composes a pre-filled
- * email (or WhatsApp message) to 3S HR Consulting with the visitor's details.
+ * Enquiry form. "Send enquiry" delivers the details to the 3S inbox through Web3Forms (https://web3forms.com);
+ * "Send via WhatsApp" opens a pre-filled WhatsApp chat instead.
  */
 export function ContactForm({ mode = "enquiry" }: { mode?: "enquiry" | "candidate" }) {
-  const [sent, setSent] = useState(false);
+  const [state, setState] = useState<Status>({ status: "idle", message: "" });
+  const [pending, setPending] = useState(false);
+  const statusRef = useRef<HTMLDivElement>(null);
 
-  const compose = (form: HTMLFormElement) => {
+  useEffect(() => {
+    if (state.status !== "idle") statusRef.current?.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  }, [state]);
+
+  const collect = (form: HTMLFormElement) => {
     const d = new FormData(form);
-    const lines = [...d.entries()].filter(([, v]) => String(v).trim()).map(([k, v]) => `${k}: ${v}`);
-    const subject = mode === "candidate" ? `CV Submission – ${d.get("Name")}` : `Website Enquiry – ${d.get("Service") || "General"}`;
-    return { subject, body: lines.join("\n") };
+    const values: Record<string, string> = {};
+    for (const [k, val] of d.entries()) {
+      const t = String(val).trim();
+      if (!INTERNAL.has(k) && t) values[k] = t;
+    }
+    const subject =
+      mode === "candidate"
+        ? `CV submission – ${values.Name}${values["Desired role"] ? ` (${values["Desired role"]})` : ""}`
+        : `Website enquiry – ${values.Service || "General"} – ${values.Name}`;
+    return { d, values, subject };
   };
 
-  const onSubmit = (e: FormEvent<HTMLFormElement>) => {
+  const onSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    const { subject, body } = compose(e.currentTarget);
-    const extra = mode === "candidate" ? "\n\n(Please attach your CV to this email.)" : "";
-    window.location.href = `mailto:${site.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body + extra)}`;
-    setSent(true);
+    const form = e.currentTarget;
+    const { d, values, subject } = collect(form);
+
+    // Spam trap: real visitors never tick this hidden box.
+    if (d.get("botcheck")) return;
+
+    const fallback = `Please email us at ${site.email} or use WhatsApp.`;
+    if (!WEB3FORMS_KEY) {
+      console.error("Enquiry form: NEXT_PUBLIC_WEB3FORMS_KEY is not set, so the enquiry could not be sent.");
+      setState({ status: "error", message: `Sorry, we couldn't send your message right now. ${fallback}` });
+      return;
+    }
+
+    setPending(true);
+    try {
+      const res = await fetch("https://api.web3forms.com/submit", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify({
+          access_key: WEB3FORMS_KEY,
+          subject,
+          from_name: "3S HR Consulting Website",
+          // "email" becomes the Reply-To, so replying answers the visitor directly
+          email: values.Email,
+          name: values.Name,
+          ...values,
+        }),
+      });
+      const data = (await res.json().catch(() => ({}))) as { success?: boolean; message?: string };
+      if (!res.ok || !data.success) throw new Error(data.message || `HTTP ${res.status}`);
+
+      form.reset();
+      setState({
+        status: "success",
+        message:
+          mode === "candidate"
+            ? `Thank you! We've received your details. Please also email your CV to ${site.email} so we can match you faster.`
+            : "Thank you! Your enquiry has been sent. Our team will get back to you within one working day.",
+      });
+    } catch (err) {
+      console.error("Enquiry form: sending failed", err);
+      setState({ status: "error", message: `Sorry, something went wrong sending your message. Please try again, or ${fallback.toLowerCase()}` });
+    } finally {
+      setPending(false);
+    }
   };
 
   const onWhatsApp = (e: React.MouseEvent<HTMLButtonElement>) => {
     const form = e.currentTarget.form!;
     if (!form.reportValidity()) return;
-    const { subject, body } = compose(form);
-    window.open(`${site.whatsapp}?text=${encodeURIComponent(`${subject}\n\n${body}`)}`, "_blank", "noopener");
-    setSent(true);
+    const { values, subject } = collect(form);
+    const lines = Object.entries(values).map(([k, val]) => `${k}: ${val}`);
+    window.open(`${site.whatsapp}?text=${encodeURIComponent(`${subject}\n\n${lines.join("\n")}`)}`, "_blank", "noopener");
   };
 
   const field =
@@ -39,6 +101,8 @@ export function ContactForm({ mode = "enquiry" }: { mode?: "enquiry" | "candidat
 
   return (
     <form onSubmit={onSubmit} className="grid gap-4 sm:grid-cols-2">
+      {/* Spam trap, hidden from people */}
+      <input type="checkbox" name="botcheck" className="hidden" tabIndex={-1} autoComplete="off" aria-hidden="true" />
       <label className="sm:col-span-1">
         <span className="sr-only">Your name</span>
         <input name="Name" required placeholder="Your name *" className={field} autoComplete="name" />
@@ -93,25 +157,42 @@ export function ContactForm({ mode = "enquiry" }: { mode?: "enquiry" | "candidat
         <span className="sr-only">Message</span>
         <textarea
           name="Message"
+         
           rows={4}
           placeholder={mode === "candidate" ? "Tell us briefly about yourself" : "How can we help?"}
           className={`${field} resize-none`}
         />
       </label>
       <div className="flex flex-col gap-3 sm:col-span-2 sm:flex-row">
-        <button type="submit" className="btn btn-primary flex-1">
-          <Icon name="mail" className="size-4" /> {mode === "candidate" ? "Email my details" : "Send enquiry"}
+        <button type="submit" disabled={pending} className="btn btn-primary flex-1 disabled:cursor-wait disabled:opacity-70">
+          {pending ? (
+            <>
+              <span className="size-4 animate-spin rounded-full border-2 border-white/40 border-t-white" aria-hidden="true" /> Sending…
+            </>
+          ) : (
+            <>
+              <Icon name="mail" className="size-4" /> {mode === "candidate" ? "Send my details" : "Send enquiry"}
+            </>
+          )}
         </button>
         <button type="button" onClick={onWhatsApp} className="btn flex-1 bg-[#25d366] text-white hover:-translate-y-0.5 hover:shadow-lg">
           <SocialIcon name="whatsapp" className="size-4" /> Send via WhatsApp
         </button>
       </div>
-      {sent && (
-        <p className="flex items-center gap-2 rounded-none bg-mist p-4 text-sm text-ink sm:col-span-2" role="status">
-          <Icon name="check" className="size-5 text-magenta" strokeWidth={2.5} />
-          Your message has been prepared. Please send it from your email or WhatsApp app and we&apos;ll respond shortly.
-        </p>
-      )}
+      <div ref={statusRef} className="sm:col-span-2" aria-live="polite">
+        {state.status === "success" && (
+          <p className="flex items-start gap-3 border-l-4 border-emerald-500 bg-emerald-50 p-4 text-sm text-ink" role="status">
+            <Icon name="check" className="mt-0.5 size-5 shrink-0 text-emerald-600" strokeWidth={2.5} />
+            {state.message}
+          </p>
+        )}
+        {state.status === "error" && (
+          <p className="flex items-start gap-3 border-l-4 border-red-500 bg-red-50 p-4 text-sm text-ink" role="alert">
+            <span className="mt-0.5 grid size-5 shrink-0 place-items-center rounded-full bg-red-500 text-xs font-bold text-white">!</span>
+            {state.message}
+          </p>
+        )}
+      </div>
     </form>
   );
 }

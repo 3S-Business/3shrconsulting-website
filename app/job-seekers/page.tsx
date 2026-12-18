@@ -51,8 +51,8 @@ export default function JobSeekersPage() {
               Let&apos;s find your <span className="text-gradient">next opportunity.</span>
             </h2>
             <p className="mt-5 leading-relaxed">
-              Fill in your details and we&apos;ll open an email to our recruitment team. Simply attach your CV and send. You can also email
-              your CV directly to <a href={`mailto:${site.email}`} className="font-semibold text-magenta">{site.email}</a>.
+              Fill in your details and send them straight to our recruitment team. To help us match you faster, also email your CV
+              to <a href={`mailto:${site.email}`} className="font-semibold text-magenta">{site.email}</a>.
             </p>
             <ul className="mt-8 space-y-4 text-sm">
               {["Your details are treated as 100% confidential", "Opportunities from junior to executive and director roles", "Sectors: IT, banking, aviation, hospitality, oil & gas and more"].map((t) => (

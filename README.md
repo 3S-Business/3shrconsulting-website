@@ -59,6 +59,23 @@ profile through the **Google Places API (New)**. Without the keys below, it show
 
 `.env*` files are git-ignored, so the key is never committed.
 
+## Contact form emails
+
+"Send enquiry" on the Contact page sends the visitor's details to the 3S inbox through
+[Web3Forms](https://web3forms.com) (free, no email password or server needed). Replying to the email answers
+the visitor directly.
+
+1. On web3forms.com, enter the inbox that should receive enquiries (admin@3shrconsulting.com) to get an access key.
+2. Add it to `.env.local` and to Vercel → Settings → Environment Variables, then redeploy:
+
+```
+NEXT_PUBLIC_WEB3FORMS_KEY=your-access-key
+```
+
+The key is public by design: it can only deliver to the inbox it was created for.
+
+The short review link `/review` redirects to Google's "write a review" page (see `next.config.ts`).
+
 ## Design notes
 
 - Brand colours (ink, indigo, violet, magenta, orange, sun, sky) are defined in `app/globals.css`.
